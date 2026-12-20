@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0.3,<83", "wheel>=0.42,<0.47"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skflow-dsml"
+version = "1.0.0"
+description = "CPU-first AutoML for tabular and text data with transparent model selection and offline reports"
+keywords = ["automl", "classification", "regression", "tabular-data", "text-classification", "scikit-learn"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<3", "pandas>=2.1,<3",
+    "scikit-learn>=1.5,<1.8", "scipy>=1.11,<2"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9", "coverage>=7.5,<8", "ruff>=0.11,<0.12"]
+
+[project.scripts]
+skflow = "skflow_dsml.cli:main"
+
+[tool.setuptools]
+packages = ["skflow_dsml"]
+
+[tool.setuptools.package-data]
+skflow_dsml = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::RuntimeWarning:skflow_dsml.*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
